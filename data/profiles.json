@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21 09:49:13 JST",
+  "lastUpdated": "2026-12-21 09:51:16 JST",
   "profiles": [
     {
       "id": "001",
@@ -51739,6 +51739,35 @@
       "notes": ""
     },
     {
+      "id": "9886",
+      "registeredDate": "2026-12-21",
+      "updatedDate": "2026-12-21",
+      "avatarName": "めちゃ多いもちふぃった～プロファイル【97アバター対応】",
+      "avatarNameUrl": "https://idosiki.booth.pm/items/9440411",
+      "profileVersion": "1.0",
+      "avatarAuthor": "aoai",
+      "avatarshopname": "idosiki",
+      "avatarAuthorUrl": "https://idosiki.booth.pm/",
+      "bodyBase": "",
+      "profileAuthor": "aoai",
+      "profileshopname": "idosiki",
+      "profileAuthorUrl": "https://idosiki.booth.pm/",
+      "official": false,
+      "downloadMethod": "Booth",
+      "downloadLocation": "https://idosiki.booth.pm/items/9440411",
+      "imageUrl": "https://booth.pximg.net/c/620x620/3037210c-c23f-416a-846d-b336cb11c0f4/i/9440411/ad942e06-7353-4ddf-87d0-46e911b5a69b_base_resized.jpg",
+      "pricing": "単体有料",
+      "price": "600",
+      "avatarPrice": "600",
+      "onSale": false,
+      "saleStartDate": "",
+      "saleEndDate": "",
+      "salePrice": "",
+      "forwardSupport": true,
+      "reverseSupport": true,
+      "notes": ""
+    },
+    {
       "id": "9887",
       "registeredDate": "2025-11-28",
       "updatedDate": "2026-04-09",
@@ -52113,35 +52142,6 @@
       "salePrice": "",
       "forwardSupport": true,
       "reverseSupport": false,
-      "notes": ""
-    },
-    {
-      "id": "9998",
-      "registeredDate": "2026-12-21",
-      "updatedDate": "2026-12-21",
-      "avatarName": "めちゃ多いもちふぃった～プロファイル【97アバター対応】",
-      "avatarNameUrl": "https://idosiki.booth.pm/items/9440411",
-      "profileVersion": "1.0",
-      "avatarAuthor": "aoai",
-      "avatarshopname": "idosiki",
-      "avatarAuthorUrl": "https://idosiki.booth.pm/",
-      "bodyBase": "",
-      "profileAuthor": "aoai",
-      "profileshopname": "idosiki",
-      "profileAuthorUrl": "https://idosiki.booth.pm/",
-      "official": false,
-      "downloadMethod": "Booth",
-      "downloadLocation": "https://idosiki.booth.pm/items/9440411",
-      "imageUrl": "https://booth.pximg.net/c/620x620/3037210c-c23f-416a-846d-b336cb11c0f4/i/9440411/ad942e06-7353-4ddf-87d0-46e911b5a69b_base_resized.jpg",
-      "pricing": "単体有料",
-      "price": "600",
-      "avatarPrice": "600",
-      "onSale": false,
-      "saleStartDate": "",
-      "saleEndDate": "",
-      "salePrice": "",
-      "forwardSupport": true,
-      "reverseSupport": true,
       "notes": ""
     }
   ]
