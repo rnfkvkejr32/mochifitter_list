@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30 14:47:25 JST",
+  "lastUpdated": "2026-12-30 14:48:35 JST",
   "profiles": [
     {
       "id": "001",
@@ -28936,7 +28936,7 @@
     {
       "id": "1825",
       "registeredDate": "2026-12-25",
-      "updatedDate": "2026-12-25",
+      "updatedDate": "2026-12-30",
       "avatarName": "ゆのは_Yunoha",
       "avatarNameUrl": "https://nirareteru.booth.pm/items/9295744",
       "profileVersion": "1.0",
@@ -28949,11 +28949,11 @@
       "profileAuthorUrl": "https://nirareteru.booth.pm/",
       "official": true,
       "downloadMethod": "Booth",
-      "downloadLocation": "",
-      "imageUrl": "https://booth.pximg.net/c/620x620/e3d270b2-a688-461c-8bdc-b9bd89bd0afe/i/9295744/e9cc6728-13b2-4f7c-8970-fa973ff906e0_base_resized.jpg",
+      "downloadLocation": "https://nirareteru.booth.pm/items/9295744",
+      "imageUrl": "https://booth.pximg.net/c/620x620/e3d270b2-a688-461c-8bdc-b9bd89bd0afe/i/9295744/588153f9-c36e-4e73-9e1b-6a091e6c85fb_base_resized.jpg",
       "pricing": "無料",
       "price": "0",
-      "avatarPrice": "6000",
+      "avatarPrice": "4000",
       "onSale": false,
       "saleStartDate": "",
       "saleEndDate": "",
