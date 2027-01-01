@@ -142,3 +142,55 @@ footer a {
     transform: rotate(45deg);
     pointer-events: none;
 }
+
+/* List navigation stays above the results, including on small screens. */
+header .site-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+header .site-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 7px 11px;
+    border-radius: 8px;
+    font: 600 .85rem/1.4 system-ui, sans-serif;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s, border-color .2s;
+}
+header .site-links a:hover { transform: none; }
+header .header-content:has(.site-links) h1 { text-wrap: balance; }
+header .header-content:has(.site-links) .header-main { flex: 1 0 min(285px, 100%); }
+header .header-right:has(.site-links) { justify-content: flex-end; gap: 8px; }
+header .header-right:has(.site-links) .visitor-counter-header { margin: 0; }
+header .header-right:has(.site-links) .last-updated { padding-inline: 10px; }
+@media (min-width: 961px) and (max-width: 1340px) {
+    header .header-content:has(.site-links) .header-main { flex-basis: 38%; }
+    header .header-right:has(.site-links) .site-links { order: 1; }
+    header .header-right:has(.site-links) .last-updated { order: 2; }
+    header .header-right:has(.site-links) .visitor-counter-header { width: 138px; }
+}
+@media (min-width: 961px) and (max-width: 1150px) {
+    header .header-right:has(.site-links) .site-links { order: 3; }
+}
+@media (max-width: 960px) {
+    header .header-content:has(.site-links) .header-main { flex: auto; }
+    header .header-right:has(.site-links) { justify-content: flex-start; }
+}
+@media (max-width: 690px) {
+    header .header-actions, header .header-right:has(.site-links) {
+        width: 100%;
+        gap: 8px;
+    }
+    header .site-links { width: 100%; gap: 6px; }
+    header .site-links a { flex: 1 0 auto; padding: 7px 8px; font-size: .82rem; }
+    header .header-actions .last-updated { width: 100%; }
+}
+@media (max-width: 480px) {
+    header .site-links a:is(.btn-lite, .btn-back) { flex-basis: 100%; }
+}
