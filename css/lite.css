@@ -8,8 +8,6 @@ body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif;
     font-size: 13px;
     line-height: 1.4;
-    color: #4a2640;
-    background: #fff5fa;
 }
 
 .container {
@@ -20,10 +18,7 @@ body {
 
 /* ヘッダー */
 header {
-    background: #ffc0e3;
-    color: white;
     padding: 10px 0;
-    box-shadow: 0 2px 4px rgba(255, 182, 218, 0.25);
 }
 
 header .container {
@@ -48,15 +43,12 @@ h1 {
     align-items: center;
     justify-content: center;
     padding: 6px;
-    background: rgba(255,255,255,0.2);
-    color: white;
     text-decoration: none;
     border-radius: 4px;
     transition: background 0.2s, transform 0.2s;
 }
 
 .btn-twitter:hover {
-    background: rgba(255,255,255,0.3);
     transform: scale(1.05);
 }
 
@@ -69,15 +61,12 @@ h1 {
     align-items: center;
     justify-content: center;
     padding: 6px;
-    background: rgba(255,255,255,0.2);
-    color: white;
     text-decoration: none;
     border-radius: 4px;
     transition: background 0.2s, transform 0.2s;
 }
 
 .btn-discord:hover {
-    background: rgba(255,255,255,0.3);
     transform: scale(1.05);
 }
 
@@ -87,16 +76,10 @@ h1 {
 
 .btn-back {
     padding: 5px 12px;
-    background: rgba(255,255,255,0.2);
-    color: white;
     text-decoration: none;
     border-radius: 4px;
     font-size: 0.9rem;
     transition: background 0.2s;
-}
-
-.btn-back:hover {
-    background: rgba(255,255,255,0.3);
 }
 
 .last-updated {
@@ -105,16 +88,17 @@ h1 {
 }
 
 /* メインコンテンツ */
-main {
-    padding: 15px 0;
+main.container {
+    padding-block: 15px;
 }
 
 .controls {
-    background: white;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
     padding: 12px;
     margin-bottom: 10px;
     border-radius: 4px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow);
     display: flex;
     gap: 10px;
     align-items: center;
@@ -125,14 +109,14 @@ main {
     flex: 1;
     min-width: 200px;
     padding: 6px 10px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-strong);
     border-radius: 4px;
     font-size: 13px;
 }
 
 #searchInput:focus {
     outline: none;
-    border-color: #ffc0e3;
+    border-color: var(--primary-color);
 }
 
 .filter-group {
@@ -151,16 +135,17 @@ main {
 
 .count {
     font-size: 12px;
-    color: #666;
+    color: var(--primary-hover);
     white-space: nowrap;
 }
 
 /* テーブル */
 .table-wrapper {
     overflow-x: auto;
-    background: white;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
     border-radius: 4px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow);
 }
 
 table {
@@ -170,7 +155,7 @@ table {
 }
 
 thead {
-    background: #ffe4f1;
+    background: var(--positive-bg);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -180,14 +165,14 @@ th {
     padding: 8px 6px;
     text-align: left;
     font-weight: 600;
-    border-bottom: 2px solid #dee2e6;
+    border-bottom: 2px solid var(--border-strong);
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
 }
 
 th:hover {
-    background: #ffd1e8;
+    background: var(--control-hover);
 }
 
 th.sorted-asc::after {
@@ -202,11 +187,11 @@ th.sorted-desc::after {
 
 td {
     padding: 6px;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--border-color);
 }
 
 tbody tr:hover {
-    background: #fff0f7;
+    background: var(--control-bg);
 }
 
 tbody tr.hidden {
@@ -215,7 +200,7 @@ tbody tr.hidden {
 
 /* リンク */
 a {
-    color: #ff9acf;
+    color: var(--primary-color);
     text-decoration: none;
 }
 
@@ -233,41 +218,37 @@ a:hover {
 }
 
 .badge-official {
-    background: #ffe4f1;
-    color: #c2185b;
+    color: var(--on-primary);
+    background: var(--primary-color);
 }
 
 .badge-unofficial {
-    background: #fce4ec;
-    color: #880e4f;
+    background: var(--cyan-bg);
+    color: var(--cyan);
 }
 
 .badge-yes {
-    background: #f0f4c3;
-    color: #558b2f;
+    background: var(--positive-bg);
+    color: var(--primary-hover);
 }
 
 .badge-no {
-    background: #ffccdd;
-    color: #c2185b;
+    background: var(--neutral-bg);
+    color: var(--text-secondary);
 }
 
 /* フッター */
 footer {
     padding: 10px 0;
     text-align: right;
-    background: #4a2640;
-    color: white;
     margin-top: 20px;
 }
 
 footer p {
     font-size: 11px;
-    opacity: 0.7;
 }
 
 footer a {
-    color: white;
     text-decoration: none;
     opacity: 0.9;
     transition: opacity 0.2s;
@@ -280,6 +261,11 @@ footer a:hover {
 
 /* レスポンシブ */
 @media (max-width: 768px) {
+    header .container, .header-actions {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
     .controls {
         flex-direction: column;
         align-items: stretch;

@@ -1,253 +1,247 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>404 Not Found</title>
-  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071211">
+  <meta name="robots" content="noindex, nofollow">
+  <title>404 Not Found | MochiFitter Profile</title>
+  <link rel="stylesheet" href="/css/theme.css?v=20270102">
   <style>
-    :root{
-      --bg:#fff3f8;
-      --card:#ffffffcc;
-      --stroke:#ffd0e2;
-      --text:#2a2430;
-      --muted:#6a5a70;
-      --btn:#ff77b3;
-      --btn2:#ffffff;
-      --shadow:0 18px 40px rgba(0,0,0,.12);
-      --radius:22px;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 4vw, 64px);
+      font: 16px/1.65 system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      color:var(--text);
-      background: radial-gradient(1200px 600px at 30% 10%, #ffe3f0 0%, var(--bg) 45%, #fff 100%);
-      min-height:100vh;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:28px;
+    .wrap { width: min(1080px, 100%); min-width: 0; }
+    .bar, .brand, .lang, .actions, .btn, .status {
+      display: flex;
+      align-items: center;
     }
-    .wrap{
-      width:min(980px, 100%);
-      display:grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap:18px;
-      align-items:stretch;
+    .bar {
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 12px;
     }
-    @media (max-width: 860px){
-      .wrap{ grid-template-columns:1fr; }
+    .brand {
+      gap: 10px;
+      font-weight: 750;
+      letter-spacing: -.025em;
+      color: var(--text-primary);
     }
-
-    .card{
-      background:var(--card);
-      border:1px solid var(--stroke);
-      border-radius:var(--radius);
-      box-shadow:var(--shadow);
-      overflow:hidden;
-      position:relative;
-      backdrop-filter: blur(8px);
+    .brand svg, .brand span { color: var(--primary-color); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; background: none; border: none; cursor: pointer; }
+    .lang {
+      padding: 3px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
     }
-
-    .art{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:18px;
-      background: linear-gradient(180deg, rgba(255,210,230,.55), rgba(255,255,255,.0));
+    .lang button {
+      padding: 7px 12px;
+      border-radius: 7px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 650;
     }
-    .art img{
-      width:100%;
-      max-width:560px;
-      height:auto;
-      border-radius:18px;
-      border:1px solid rgba(255,255,255,.75);
-      box-shadow: 0 16px 38px rgba(0,0,0,.18);
+    .lang button[aria-pressed="true"] {
+      background: var(--control-hover);
+      color: var(--primary-hover);
     }
-
-    .info{
-      padding:22px 22px 18px;
-      display:flex;
-      flex-direction:column;
-      gap:10px;
+    .lang button:hover, .brand:hover { color: var(--primary-hover); }
+    main {
+      position: relative;
+      display: grid;
+      grid-template-columns: 53% 47%;
+      background: linear-gradient(110deg, #061414, #0b2121 67%, #071617);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px #0006, 0 0 56px rgba(53,234,192,.07);
     }
-
-    .badge{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      width:max-content;
-      padding:7px 12px;
-      border-radius:999px;
-      border:1px solid var(--stroke);
-      background:#fff;
-      color:var(--muted);
-      font-size:13px;
-      line-height:1;
+    main::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0 0 auto;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary-color), var(--cyan), transparent);
+      box-shadow: 0 0 16px rgba(53,234,192,.48);
     }
-    .badge .dot{
-      width:10px;height:10px;border-radius:999px;background:var(--btn);
-      box-shadow:0 0 0 4px rgba(255,119,179,.18);
+    .art {
+      position: relative;
+      isolation: isolate;
+      mask-image: linear-gradient(to right, black 78%, transparent);
     }
-
-    h1{
-      margin:4px 0 0;
-      font-size:32px;
-      letter-spacing:-.02em;
+    .art img { width: 100%; height: 100%; object-fit: cover; object-position: 24% 50%; display: block; }
+    /* Keep the character's natural tones in the centre of the illustration. */
+    .art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 28% 54% at 60% 47%, transparent 25%, #35eac024 54%, #35eac0e6 100%);
+      mix-blend-mode: color;
+      pointer-events: none;
     }
-    p{
-      margin:0;
-      color:var(--muted);
-      line-height:1.6;
+    .info {
+      align-self: center;
+      min-width: 0;
+      padding: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 24px;
     }
-
-    .actions{
-      margin-top:10px;
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
+    .status {
+      font: 700 13px/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace;
+      letter-spacing: .14em;
+      color: var(--primary-color);
+      gap: 12px;
     }
-    a.btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:8px;
-      padding:11px 14px;
-      border-radius:14px;
-      text-decoration:none;
-      border:1px solid rgba(0,0,0,.08);
-      transition: transform .08s ease, box-shadow .12s ease;
-      user-select:none;
-      font-weight:700;
-      font-size:14px;
+    .status::before {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: currentColor;
+      box-shadow: 0 0 10px currentColor;
     }
-    a.btn:active{ transform: translateY(1px); }
-
-    .primary{
-      background:var(--btn);
-      color:#fff;
-      box-shadow: 0 10px 22px rgba(255,119,179,.25);
+    h1 {
+      margin: 16px 0;
+      font-size: clamp(32px, 3.6vw, 48px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -.055em;
+      color: var(--primary-hover);
+      text-shadow: 0 0 24px rgba(53,234,192,.18);
+      text-wrap: balance;
     }
-    .secondary{
-      background:var(--btn2);
-      color:var(--text);
+    :lang(ja) h1 { font-size: clamp(26px, 2.8vw, 36px); }
+    p {
+      margin: 0;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      text-wrap: pretty;
     }
-
-    .small{
-      margin-top:auto;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:10px;
-      padding-top:12px;
-      border-top:1px dashed rgba(255,119,179,.35);
-      color:var(--muted);
-      font-size:12px;
+    :lang(ko) p { word-break: keep-all; }
+    .actions { flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn {
+      justify-content: center;
+      gap: 8px;
+      border-radius: 8px;
+      padding: 12px 18px;
+      min-height: 46px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      transition: background-color .2s, box-shadow .2s;
     }
-
-    .lang{
-      display:inline-flex;
-      align-items:center;
-      gap:6px;
-      border:1px solid rgba(0,0,0,.08);
-      background:#fff;
-      border-radius:999px;
-      padding:6px 8px;
+    .primary {
+      color: var(--on-primary);
+      background: var(--primary-color);
+      box-shadow: 0 0 22px rgba(53,234,192,.17);
     }
-    .lang button{
-      border:0;
-      background:transparent;
-      cursor:pointer;
-      padding:4px 8px;
-      border-radius:999px;
-      font-weight:700;
-      font-size:12px;
-      color:var(--muted);
+    .primary:hover { background: var(--primary-hover); }
+    .secondary {
+      color: var(--primary-hover);
+      border: 1px solid var(--border-color);
+      background: var(--control-bg);
     }
-    .lang button.active{
-      background:rgba(255,119,179,.16);
-      color:#3b2a34;
+    .secondary:hover { background: var(--control-hover); border-color: var(--border-strong); }
+    @media (min-width: 861px) and (max-width: 1060px) {
+      .info { padding: 20px 24px 20px 16px; }
+      .actions { margin-top: 20px; gap: 8px; }
+      .btn { padding-inline: 12px; font-size: 14px; }
+    }
+    @media (max-width: 860px) {
+      .art img { height: auto; }
+      .wrap { max-width: 540px; }
+      .bar { margin-bottom: 14px; }
+      main { grid-template-columns: minmax(0, 1fr); }
+      .art { mask-image: linear-gradient(black 78%, transparent); }
+      .info { padding: 12px clamp(20px, 6vw, 36px) 32px; }
+      h1 { margin: 12px 0; }
+      .actions { margin-top: 24px; gap: 10px; }
+      .btn { flex: auto; padding-inline: 12px; }
+    }
+    @media (max-width: 440px) {
+      .brand { font-size: 14px; gap: 6px; }
+      .lang button { padding: 8px; }
+      .btn { font-size: 14px; padding-inline: 9px; }
+      p { font-size: 15px; }
+    }
+    @media (max-width: 365px) {
+      .brand span, .brand svg { display: none; }
+      .actions { flex-direction: column; align-items: stretch; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <section class="card art" aria-label="404 illustration">
-      <!-- 이미지 경로만 네 프로젝트에 맞게 유지해줘 -->
-      <img src="/img/404.webp" alt="404 Not Found" />
-    </section>
-
-    <section class="card info">
-      <span class="badge"><span class="dot"></span><span id="badgeText">404 NOT FOUND</span></span>
-
-      <h1 id="titleText">길을 잃었어요…</h1>
-      <p id="descText">
-        입력한 주소가 잘못되었거나, 페이지가 이동/삭제되었을 수 있어요.<br />
-        아래 버튼으로 메인으로 돌아가거나, 이전 페이지로 돌아가주세요.
-      </p>
-
-      <div class="actions">
-        <a class="btn primary" id="homeBtn" href="/">메인으로 돌아가기</a>
-        <a class="btn secondary" id="backBtn" href="javascript:history.back()">이전 페이지</a>
+    <div class="bar">
+      <a class="brand" href="/">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+        </svg>
+        <div>MochiFitter <span>Profile</span></div>
+      </a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="koBtn" lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" id="jaBtn" lang="ja" aria-pressed="false">日本語</button>
       </div>
-
-      <div class="small">
-        <span id="hintText">TIP: URL 철자를 한 번만 더 확인해줘요 🙏</span>
-
-        <div class="lang" aria-label="language toggle">
-          <button type="button" id="koBtn">한국어</button>
-          <button type="button" id="jaBtn">日本語</button>
+    </div>
+    <main>
+      <div class="art"><img src="/img/404.webp" alt="" width="1500" height="1000"></div>
+      <section class="info">
+        <div class="status" lang="en">404 NOT FOUND</div>
+        <h1 id="titleText">길을 잃었어요…</h1>
+        <p id="descText">페이지가 이동했거나 삭제됐을 수 있어요. 주소를 다시 확인하거나 프로필 목록에서 찾아보세요.</p>
+        <div class="actions">
+          <a class="btn primary" href="/">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/>
+            </svg>
+            <span id="homeText">프로필 목록으로</span>
+          </a>
+          <button class="btn secondary" type="button" id="backBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 12H4m7-7-7 7 7 7"/>
+            </svg>
+            <span id="backText">이전 페이지</span>
+          </button>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
   </div>
-
   <script>
-    // ---- 언어: 기존 사이트의 localStorage.lang(ko/ja)을 그대로 따라감 ----
-    const STR = {
-      ko: {
-        title: "길을 잃었어요…",
-        desc: "입력한 주소가 잘못되었거나, 페이지가 이동/삭제되었을 수 있어요.<br />아래 버튼으로 메인으로 돌아가거나, 이전 페이지로 돌아가주세요.",
-        home: "메인으로 돌아가기",
-        back: "이전 페이지",
-        hint: "TIP: URL 철자를 한 번만 더 확인해줘요 🙏",
-      },
-      ja: {
-        title: "迷子になっちゃった…",
-        desc: "URLが間違っているか、ページが移動/削除された可能性があります。<br />下のボタンからトップへ戻るか、前のページへ戻ってください。",
-        home: "トップへ戻る",
-        back: "前のページ",
-        hint: "TIP: URLのスペルをもう一度だけ確認してね 🙏",
-      }
+    const koButton = document.getElementById('koBtn');
+    const jaButton = document.getElementById('jaBtn');
+    const japanese = {
+      titleText: '迷子になっちゃった…',
+      descText: 'ページが移動または削除された可能性があります。URLを確認するか、プロファイル一覧から探してみてください。',
+      homeText: 'プロファイル一覧へ',
+      backText: '前のページ'
     };
+    const fields = Object.keys(japanese).map(id => document.getElementById(id));
+    const korean = Object.fromEntries(fields.map(el => [el.id, el.textContent]));
 
-    function getLang(){
-      const v = localStorage.getItem("lang");
-      return (v === "ja" || v === "ko") ? v : "ko";
+    function setLang(lang) {
+      const strings = lang === 'ja' ? japanese : korean;
+      document.documentElement.lang = lang;
+      fields.forEach(el => { el.textContent = strings[el.id]; });
+      koButton.setAttribute('aria-pressed', String(lang === 'ko'));
+      jaButton.setAttribute('aria-pressed', String(lang === 'ja'));
+      try { localStorage.setItem('lang', lang); } catch {}
     }
 
-    function setLang(lang){
-      localStorage.setItem("lang", lang);
-      document.documentElement.lang = (lang === "ja") ? "ja" : "ko";
-
-      document.getElementById("titleText").textContent = STR[lang].title;
-      document.getElementById("descText").innerHTML = STR[lang].desc;
-      document.getElementById("homeBtn").textContent = STR[lang].home;
-      document.getElementById("backBtn").textContent = STR[lang].back;
-      document.getElementById("hintText").textContent = STR[lang].hint;
-
-      document.getElementById("koBtn").classList.toggle("active", lang === "ko");
-      document.getElementById("jaBtn").classList.toggle("active", lang === "ja");
-
-      // 탭 제목도 같이
-      document.title = (lang === "ja") ? "404 Not Found" : "404 Not Found";
-    }
-
-    document.getElementById("koBtn").addEventListener("click", () => setLang("ko"));
-    document.getElementById("jaBtn").addEventListener("click", () => setLang("ja"));
-
-    setLang(getLang());
+    koButton.addEventListener('click', () => setLang('ko'));
+    jaButton.addEventListener('click', () => setLang('ja'));
+    try { if (localStorage.getItem('lang') === 'ja') setLang('ja'); } catch {}
+    document.getElementById('backBtn').addEventListener('click', () => {
+      if (history.length > 1) history.back();
+      else location.replace('/');
+    });
   </script>
 </body>
 </html>

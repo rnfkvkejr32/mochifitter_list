@@ -5,26 +5,9 @@
     box-sizing: border-box;
 }
 
-:root {
-    --primary-color: #ffc0e3;
-    --primary-hover: #ffadd9;
-    --secondary-color: #ff9acf;
-    --danger-color: #ff6b9d;
-    --bg-color: #fff5fa;
-    --card-bg: #ffffff;
-    --text-primary: #4a2640;
-    --text-secondary: #8b6b84;
-    --border-color: #ffe4f1;
-    --shadow: 0 1px 3px rgba(255, 182, 218, 0.2);
-    --shadow-md: 0 4px 6px rgba(255, 182, 218, 0.25);
-    --shadow-lg: 0 10px 15px rgba(255, 182, 218, 0.3);
-}
-
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
                  'Noto Sans JP', Meiryo, sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-primary);
     line-height: 1.6;
 }
 
@@ -36,17 +19,30 @@ body {
 
 /* ヘッダー */
 header {
-    background: var(--primary-color);
-    color: white;
     padding: 20px 0;
-    box-shadow: var(--shadow-md);
 }
 
 .header-content {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     gap: 20px;
+}
+
+#langToggle {
+    padding: 4px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    height: 36px;
+    min-width: 72px;
+    white-space: nowrap;
+    transition: background-color .2s, border-color .2s, transform .15s;
+}
+
+#langToggle:active {
+    transform: translateY(1px);
 }
 
 .header-main {
@@ -61,7 +57,7 @@ header h1 {
 
 header .subtitle {
     font-size: 0.9rem;
-    opacity: 0.95;
+    color: var(--text-secondary);
 }
 
 .header-right {
@@ -75,15 +71,12 @@ header .subtitle {
     align-items: center;
     justify-content: center;
     padding: 8px;
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
     text-decoration: none;
     border-radius: 8px;
     transition: background 0.2s, transform 0.2s;
 }
 
 .btn-twitter:hover {
-    background: rgba(255, 255, 255, 0.3);
     transform: scale(1.05);
 }
 
@@ -96,15 +89,12 @@ header .subtitle {
     align-items: center;
     justify-content: center;
     padding: 8px;
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
     text-decoration: none;
     border-radius: 8px;
     transition: background 0.2s, transform 0.2s;
 }
 
 .btn-terms:hover {
-    background: rgba(255, 255, 255, 0.3);
     transform: scale(1.05);
 }
 
@@ -117,15 +107,12 @@ header .subtitle {
     align-items: center;
     justify-content: center;
     padding: 8px;
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
     text-decoration: none;
     border-radius: 8px;
     transition: background 0.2s, transform 0.2s;
 }
 
 .btn-discord:hover {
-    background: rgba(255, 255, 255, 0.3);
     transform: scale(1.05);
 }
 
@@ -135,8 +122,6 @@ header .subtitle {
 
 .btn-lite {
     padding: 8px 16px;
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
     text-decoration: none;
     border-radius: 8px;
     font-size: 0.85rem;
@@ -145,19 +130,15 @@ header .subtitle {
     white-space: nowrap;
 }
 
-.btn-lite:hover {
-    background: rgba(255, 255, 255, 0.3);
-}
-
 .last-updated {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     padding: 8px 16px;
-    background: rgba(255, 255, 255, 0.15);
+    background: var(--control-bg);
     backdrop-filter: blur(10px);
     border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--border-color);
     min-width: 180px;
 }
 
@@ -176,8 +157,8 @@ header .subtitle {
 }
 
 /* メインコンテンツ */
-main {
-    padding: 40px 0;
+main.container {
+    padding-block: 25px;
 }
 
 section {
@@ -188,11 +169,16 @@ h2 {
     font-size: 1.8rem;
     margin-bottom: 20px;
     color: var(--text-primary);
-    border-bottom: 3px solid var(--primary-color);
+    border-bottom: 1px solid var(--border-color);
+    border-image: linear-gradient(90deg, var(--primary-color) 42px, var(--border-color) 42px) 1;
     padding-bottom: 10px;
 }
 
 /* 情報・登録要望ラッパー */
+.info-request-wrapper > section {
+    margin-bottom: 0;
+}
+
 .info-request-wrapper {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -203,7 +189,8 @@ h2 {
 /* 情報セクション */
 .info-section {
     background: var(--card-bg);
-    padding: 30px;
+    padding: 24px;
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     box-shadow: var(--shadow);
 }
@@ -226,7 +213,8 @@ h2 {
 /* 検索セクション */
 .search-section {
     background: var(--card-bg);
-    padding: 25px;
+    padding: 24px;
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     box-shadow: var(--shadow);
 }
@@ -241,7 +229,7 @@ h2 {
     width: 100%;
     padding: 12px 20px;
     font-size: 1rem;
-    border: 2px solid var(--border-color);
+    border: 1px solid var(--border-strong);
     border-radius: 8px;
     transition: border-color 0.3s;
 }
@@ -271,7 +259,13 @@ h2 {
 }
 
 .filter-controls label:hover {
-    background-color: var(--border-color);
+    background-color: var(--control-hover);
+}
+
+.filter-controls label:has(:checked) {
+    color: var(--primary-hover);
+    background-color: var(--positive-bg);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
 }
 
 .filter-controls input[type="checkbox"] {
@@ -304,7 +298,7 @@ h2 {
 .sort-select {
     padding: 8px 16px;
     font-size: 0.9rem;
-    border: 2px solid var(--border-color);
+    border: 1px solid var(--border-strong);
     border-radius: 8px;
     background: var(--card-bg);
     color: var(--text-primary);
@@ -326,7 +320,7 @@ h2 {
 
 .count {
     background: var(--primary-color);
-    color: white;
+    color: var(--on-primary);
     padding: 8px 16px;
     border-radius: 20px;
     font-size: 0.9rem;
@@ -351,6 +345,7 @@ h2 {
 }
 
 .profile-card:hover {
+    border-color: var(--border-strong);
     transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
 }
@@ -360,7 +355,7 @@ h2 {
     width: 100%;
     height: 200px;
     overflow: hidden;
-    background: #ffe4f1;
+    background: var(--positive-bg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -381,7 +376,7 @@ h2 {
 .profile-image-placeholder {
     width: 100%;
     height: 200px;
-    background: #ffe4f1;
+    background: var(--positive-bg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -394,6 +389,7 @@ h2 {
 }
 
 .profile-name {
+    overflow-wrap: anywhere;
     font-size: 1.4rem;
     font-weight: 700;
     color: var(--text-primary);
@@ -461,24 +457,24 @@ h2 {
 }
 
 .badge.official {
-    background-color: #ffe4f1;
-    color: #c2185b;
+    color: var(--on-primary);
+    background-color: var(--primary-color);
 }
 
 .badge.unofficial {
-    background-color: #fce4ec;
-    color: #880e4f;
+    background-color: var(--cyan-bg);
+    color: var(--cyan);
 }
 
 .badge.notes-badge {
-    background-color: #fff9e6;
-    color: #d97706;
+    background-color: var(--warning-bg);
+    color: var(--warning);
     cursor: pointer;
     transition: transform 0.2s, background-color 0.2s;
 }
 
 .badge.notes-badge:hover {
-    background-color: #fde68a;
+    background-color: #61431f;
     transform: scale(1.05);
 }
 
@@ -505,6 +501,8 @@ h2 {
 }
 
 .info-value {
+    min-width: 0;
+    overflow-wrap: anywhere;
     color: var(--text-primary);
     font-weight: 600;
     display: flex;
@@ -523,18 +521,18 @@ h2 {
 }
 
 .price-badge.price-free {
-    background-color: #f0f4c3;
-    color: #558b2f;
+    background-color: var(--positive-bg);
+    color: var(--primary-hover);
 }
 
 .price-badge.price-paid {
-    background-color: #fff9e6;
-    color: #d97706;
+    background-color: var(--warning-bg);
+    color: var(--warning);
 }
 
 .price-badge.price-bundled {
-    background-color: #ffe4f1;
-    color: #c2185b;
+    background-color: var(--cyan-bg);
+    color: var(--cyan);
 }
 
 .price-amount {
@@ -560,13 +558,13 @@ h2 {
 }
 
 .support-badge.supported {
-    background-color: #f0f4c3;
-    color: #558b2f;
+    background-color: var(--positive-bg);
+    color: var(--primary-hover);
 }
 
 .support-badge.not-supported {
-    background-color: #ffccdd;
-    color: #c2185b;
+    background-color: var(--neutral-bg);
+    color: var(--text-secondary);
 }
 
 .profile-footer {
@@ -575,11 +573,11 @@ h2 {
 }
 
 .download-link {
+    color: var(--on-primary);
     display: inline-block;
     width: 100%;
     padding: 10px;
     background-color: var(--primary-color);
-    color: white;
     text-decoration: none;
     text-align: center;
     border-radius: 8px;
@@ -592,15 +590,14 @@ h2 {
 }
 
 .download-link.disabled {
-    background-color: #cccccc;
-    color: #888888;
+    background-color: var(--neutral-bg);
+    color: var(--text-secondary);
     cursor: not-allowed;
-    opacity: 0.6;
     pointer-events: none;
 }
 
 .download-link.disabled:hover {
-    background-color: #cccccc;
+    background-color: var(--neutral-bg);
 }
 
 .profile-dates {
@@ -614,7 +611,8 @@ h2 {
 /* 登録要望セクション */
 .request-section {
     background: var(--card-bg);
-    padding: 30px;
+    padding: 24px;
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     box-shadow: var(--shadow);
     text-align: center;
@@ -626,10 +624,11 @@ h2 {
 }
 
 .btn-primary {
+    box-shadow: 0 0 20px rgba(53, 234, 192, .16);
+    color: var(--on-primary);
     display: inline-block;
     padding: 12px 30px;
-    background-color: var(--secondary-color);
-    color: white;
+    background-color: var(--primary-color);
     text-decoration: none;
     border-radius: 8px;
     font-weight: 600;
@@ -638,7 +637,7 @@ h2 {
 }
 
 .btn-primary:hover {
-    background-color: #ff85b8;
+    background-color: var(--primary-hover);
     transform: scale(1.05);
 }
 
@@ -651,8 +650,6 @@ h2 {
 
 /* フッター */
 footer {
-    background-color: var(--text-primary);
-    color: white;
     padding: 20px 0;
     text-align: right;
     margin-top: 60px;
@@ -660,11 +657,9 @@ footer {
 
 footer p {
     font-size: 0.75rem;
-    opacity: 0.7;
 }
 
 footer a {
-    color: white;
     text-decoration: none;
     opacity: 0.9;
     transition: opacity 0.2s;
@@ -689,9 +684,10 @@ footer a:hover {
 
 /* 備考ツールチップ */
 .notes-tooltip {
+    background: var(--positive-bg);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
     position: fixed;
-    background-color: var(--text-primary);
-    color: white;
     padding: 12px 16px;
     border-radius: 8px;
     font-size: 0.9rem;
@@ -729,8 +725,7 @@ footer a:hover {
     }
 
     .header-right {
-        flex-direction: column;
-        align-items: stretch;
+        flex-wrap: wrap;
         width: 100%;
     }
 
@@ -769,6 +764,7 @@ footer a:hover {
     }
 
     .sort-select {
+        max-width: 100%;
         width: 100%;
     }
 
@@ -777,12 +773,15 @@ footer a:hover {
     }
 
     .filter-controls {
-        flex-direction: column;
-        align-items: stretch;
+        gap: 8px;
     }
 
-    .filter-controls label {
-        width: 100%;
+    .filter-separator {
+        display: none;
+    }
+
+    .profiles-tools {
+        max-width: 100%;
     }
 }
 
@@ -799,8 +798,8 @@ footer a:hover {
         font-size: 1.5rem;
     }
 
-    .profile-card {
-        padding: 20px;
+    .info-section, .request-section, .search-section {
+        padding: 16px;
     }
 
     .info-row {
@@ -832,8 +831,9 @@ footer a:hover {
 }
 
 .info-section a:not(.btn-primary) {
-    color: var(--secondary-color);
-    text-decoration: none;
+    color: var(--primary-color);
+    text-decoration: underline;
+    text-underline-offset: 3px;
     font-weight: 500;
     transition: color 0.2s;
 }
@@ -849,4 +849,37 @@ footer a:hover {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+/* Header visitor counter */
+.visitor-counter-header {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 160px;
+    aspect-ratio: 16 / 9;
+    padding: 6px;
+    margin: 0 8px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-decoration: none;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+
+.visitor-counter-header img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    border: 0;
+}
+
+/* 좁은 화면에서는 헤더가 터질 수 있으니 숨김 */
+@media (max-width: 900px) {
+    .visitor-counter-header {
+        display: none;
+    }
 }

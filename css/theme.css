@@ -1,0 +1,100 @@
+/* Shared palette from vr-chat.kr */
+:root {
+    color-scheme: dark;
+    --bg-color: #050c0e;
+    --card-bg: #0b1c1d;
+    --text-primary: #e8fff9;
+    --text-secondary: #abc6c2;
+    --primary-color: #35eac0;
+    --primary-hover: #91ffe3;
+    --cyan: #70dbe3;
+    --on-primary: #001613;
+    --border-color: rgba(70, 240, 208, .23);
+    --border-strong: rgba(77, 255, 214, .57);
+    --control-bg: rgba(53, 234, 192, .07);
+    --control-hover: rgba(53, 234, 192, .16);
+    --positive-bg: #0c3b32;
+    --neutral-bg: #223437;
+    --cyan-bg: #12353f;
+    --warning-bg: #412e16;
+    --warning: #ffd28b;
+    --shadow: 0 4px 16px rgba(0, 0, 0, .2);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, .3), 0 0 18px rgba(53, 234, 192, .11);
+    accent-color: var(--primary-color);
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image:
+        radial-gradient(ellipse 68% 640px at 82% 0, rgba(28, 198, 159, .12), transparent),
+        linear-gradient(rgba(44, 199, 170, .04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(44, 199, 170, .04) 1px, transparent 1px);
+    background-size: auto, 64px 64px, 64px 64px;
+    background-repeat: no-repeat, repeat, repeat;
+    color: var(--text-primary);
+}
+
+::selection {
+    background: var(--primary-hover);
+    color: var(--on-primary);
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary-hover);
+    outline-offset: 3px;
+}
+
+header {
+    position: relative;
+    background: rgba(5, 17, 19, .8);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--primary-hover);
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--primary-color) 30%, var(--cyan) 69%, transparent);
+    box-shadow: 0 0 20px rgba(45, 231, 191, .38);
+}
+
+header h1 {
+    text-shadow: 0 0 20px rgba(53, 234, 192, .2);
+}
+
+header :is(.btn-twitter, .btn-discord, .btn-terms, .btn-lite, .btn-back, #langToggle) {
+    color: var(--primary-hover);
+    background: var(--control-bg);
+    border: 1px solid var(--border-color);
+}
+
+header :is(.btn-twitter, .btn-discord, .btn-terms, .btn-lite, .btn-back, #langToggle):hover {
+    background: var(--control-hover);
+    border-color: var(--border-strong);
+}
+
+#searchInput {
+    background: var(--bg-color);
+    color: var(--text-primary);
+    caret-color: var(--primary-color);
+}
+
+#searchInput::placeholder {
+    color: var(--text-secondary);
+}
+
+#searchInput:focus, .sort-select:focus {
+    box-shadow: 0 0 0 3px var(--control-hover);
+}
+
+footer {
+    background: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+footer a {
+    color: var(--primary-hover);
+}

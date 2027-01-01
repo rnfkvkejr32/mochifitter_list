@@ -12,7 +12,8 @@
     "逆方向": "역방향",
     "アバター用衣装をTemplateに自動で合わせる": "아바타 의상 → 템플릿으로 자동 변환",
     "新しいアバタープロファイルの登録をご希望の方は、こちらのフォームからリクエストしてください。機能追加の要望などを書いていただいても構いません。":
-      "새 아바타 프로필을 등록하려면 이 양식을 사용하여 요청하십시오. 추가 기능에 대한 요청을 작성할 수 있습니다.",
+    "새 아바타 프로필을 등록하려면 이 양식을 사용하여 요청하십시오. 추가 기능에 대한 요청을 작성할 수 있습니다.",
+	"訪問国カウンター": "방문 국가 카운터",
 
     // 탭/메타
     "もちふぃった～プロファイル一覧 | VRChatアバター対応衣装・プロファイル情報":
@@ -268,46 +269,6 @@
     btn = document.createElement("button");
     btn.id = "langToggle";
     btn.type = "button";
-
-    btn.style.marginRight = "8px";
-    btn.style.padding = "4px 10px";
-    btn.style.borderRadius = "8px";
-    btn.style.border = "1px solid rgba(255,255,255,0.25)";
-    btn.style.background = "rgba(255,255,255,0.08)";
-    btn.style.color = "inherit";
-    btn.style.cursor = "pointer";
-    btn.style.fontSize = "12px";
-    btn.style.fontWeight = "600";
-    btn.style.lineHeight = "1";
-    btn.style.height = "36px";
-    btn.style.minWidth = "72px";
-    btn.style.whiteSpace = "nowrap";
-    btn.style.display = "inline-flex";
-    btn.style.alignItems = "center";
-    btn.style.justifyContent = "center";
-    btn.style.verticalAlign = "middle";
-    btn.style.backdropFilter = "blur(4px)";
-    btn.style.webkitBackdropFilter = "blur(4px)";
-    btn.style.transition = "background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease";
-
-    btn.addEventListener("mouseenter", () => {
-      btn.style.background = "rgba(255,255,255,0.14)";
-      btn.style.borderColor = "rgba(255,255,255,0.35)";
-    });
-
-    btn.addEventListener("mouseleave", () => {
-      btn.style.background = "rgba(255,255,255,0.08)";
-      btn.style.borderColor = "rgba(255,255,255,0.25)";
-      btn.style.transform = "translateY(0)";
-    });
-
-    btn.addEventListener("mousedown", () => {
-      btn.style.transform = "translateY(1px)";
-    });
-
-    btn.addEventListener("mouseup", () => {
-      btn.style.transform = "translateY(0)";
-    });
 
     const xLink = document.querySelector('a[href*="x.com"], a[href*="twitter.com"]');
     if (xLink && xLink.parentNode) {
