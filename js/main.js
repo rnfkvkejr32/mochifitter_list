@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function updateLastUpdatedDisplay(lastUpdated) {
     const updateTimeElement = document.getElementById('updateTime');
     if (updateTimeElement && lastUpdated) {
+        delete updateTimeElement.dataset.i18n;
         updateTimeElement.textContent = lastUpdated;
         updateTimeElement.setAttribute('datetime', lastUpdated);
     }
@@ -28,7 +29,7 @@ function updateLastUpdatedDisplay(lastUpdated) {
 // プロファイルデータの読み込み
 async function loadProfiles() {
     try {
-        const response = await fetch('data/profiles.json');
+        const response = await fetch('data/profiles.json', { cache: 'no-cache' });
         if (!response.ok) {
             throw new Error('データの読み込みに失敗しました');
         }
@@ -47,6 +48,12 @@ async function loadProfiles() {
         updateCount();
     } catch (error) {
         console.error('Error loading profiles:', error);
+        const stamp = document.getElementById('updateTime');
+        stamp.dataset.i18n = 'loadError';
+        stamp.textContent = '読み込み失敗';
+        I18n.translate(stamp.parentNode);
+        document.getElementById('profileCount').removeAttribute('data-i18n');
+        document.getElementById('profileCount').textContent = '—';
         showError('プロファイルデータの読み込みに失敗しました');
     }
 }
@@ -290,10 +297,11 @@ function renderProfiles() {
     if (filteredProfiles.length === 0) {
         container.innerHTML = `
             <div class="empty-state">
-                <h3>該当するプロファイルが見つかりませんでした</h3>
-                <p>検索条件やフィルターを変更してみてください</p>
+                <h3 data-i18n="empty">該当するプロファイルが見つかりませんでした</h3>
+                <p data-i18n="emptyHint">検索条件やフィルターを変更してみてください</p>
             </div>
         `;
+        I18n.translate(container);
         return;
     }
 
@@ -325,6 +333,7 @@ function renderNextProfileBatch() {
     template.innerHTML = profilesToRender
         .map(profile => createProfileCard(profile))
         .join('');
+    I18n.translate(template.content);
     container.appendChild(template.content);
 
     renderedProfileCount = nextEnd;
@@ -423,22 +432,27 @@ function getPriceBadgeClass(pricing) {
     }
 }
 
+function yenLabel(amount) {
+    const value = escapeHtml(amount);
+    return `<span data-i18n="yen" data-amount="${value}">${value}円</span>`;
+}
+
 // プロファイルカードの生成
 function createProfileCard(profile) {
     const officialBadge = profile.official ?
-        '<span class="badge official">公式</span>' :
-        '<span class="badge unofficial">非公式</span>';
+        '<span class="badge official" data-i18n="official">公式</span>' :
+        '<span class="badge unofficial" data-i18n="unofficial">非公式</span>';
 
     const forwardBadge = profile.forwardSupport ?
-        '<div class="support-badge supported">順方向: 対応</div>' :
-        '<div class="support-badge not-supported">順方向: 未対応</div>';
+        '<div class="support-badge supported" data-i18n="yesForward">順方向: 対応</div>' :
+        '<div class="support-badge not-supported" data-i18n="noForward">順方向: 未対応</div>';
     const reverseBadge = profile.reverseSupport ?
-        '<div class="support-badge supported">逆方向: 対応</div>' :
-        '<div class="support-badge not-supported">逆方向: 未対応</div>';
+        '<div class="support-badge supported" data-i18n="yesReverse">逆方向: 対応</div>' :
+        '<div class="support-badge not-supported" data-i18n="noReverse">逆方向: 未対応</div>';
 
     // 備考バッジ（備考がある場合のみ表示）
     const notesBadge = profile.notes && profile.notes.trim() ?
-        `<span class="badge notes-badge" data-notes="${escapeHtml(profile.notes)}">備考</span>` : '';
+        `<span class="badge notes-badge" data-notes="${escapeHtml(profile.notes)}" data-i18n="notes">備考</span>` : '';
 
     // 画像のHTML（imageUrlがある場合のみ表示）
     const imageHtml = profile.imageUrl ?
@@ -468,27 +482,27 @@ function createProfileCard(profile) {
             </div>
             <div class="profile-info">
                 <div class="info-row">
-                    <span class="info-label">アバター作者</span>
+                    <span class="info-label" data-i18n="avatarCreator">アバター作者</span>
                     <span class="info-value">${createLink(profile.avatarAuthor, profile.avatarAuthorUrl)}</span>
                 </div>
                 <div class="info-row">
-                    <span class="info-label">プロファイル作者</span>
+                    <span class="info-label" data-i18n="profileCreator">プロファイル作者</span>
                     <span class="info-value">${createLink(profile.profileAuthor, profile.profileAuthorUrl)}</span>
                 </div>
                 <div class="info-row">
-                    <span class="info-label">DL方法</span>
-                    <span class="info-value">${escapeHtml(profile.downloadMethod)}</span>
+                    <span class="info-label" data-i18n="method">DL方法</span>
+                    <span class="info-value"${I18n.labelAttribute(profile.downloadMethod)}>${escapeHtml(profile.downloadMethod)}</span>
                 </div>
                 <div class="info-row">
-                    <span class="info-label">プロファイル価格</span>
+                    <span class="info-label" data-i18n="profilePrice">プロファイル価格</span>
                     <span class="info-value">
-                        <span class="price-badge ${getPriceBadgeClass(profile.pricing)}">${escapeHtml(profile.pricing)}</span>
-                        ${profile.price && profile.price !== '-' && profile.price !== '0' ? `<span class="price-amount">${escapeHtml(profile.price)}円</span>` : ''}
+                        <span class="price-badge ${getPriceBadgeClass(profile.pricing)}"${I18n.labelAttribute(profile.pricing)}>${escapeHtml(profile.pricing)}</span>
+                        ${profile.price && profile.price !== '-' && profile.price !== '0' ? `<span class="price-amount">${yenLabel(profile.price)}</span>` : ''}
                     </span>
                 </div>
                 <div class="info-row">
-                    <span class="info-label">アバター価格</span>
-                    <span class="info-value">${profile.avatarPrice && profile.avatarPrice.trim() ? escapeHtml(profile.avatarPrice) + '円' : '未登録'}</span>
+                    <span class="info-label" data-i18n="avatarPrice">アバター価格</span>
+                    <span class="info-value">${profile.avatarPrice && profile.avatarPrice.trim() ? yenLabel(profile.avatarPrice) : '<span data-i18n="missing">未登録</span>' }</span>
                 </div>
             </div>
             <div class="support-badges">
@@ -499,17 +513,17 @@ function createProfileCard(profile) {
                 ${profile.downloadLocation && profile.downloadLocation.trim() !== ''
                     ? `<a href="${escapeHtml(profile.downloadLocation)}"
                          class="download-link"
-                         target="_blank"
+                         target="_blank" data-i18n="download"
                          rel="noopener noreferrer">
                         ダウンロード
                       </a>`
-                    : `<span class="download-link disabled" title="ダウンロードリンクは登録されていません">
+                    : `<span class="download-link disabled" data-i18n="download" data-i18n-title="unavailable" title="ダウンロードリンクは登録されていません">
                         ダウンロード
                       </span>`
                 }
                 <div class="profile-dates">
-                    <span>登録: ${formatDate(profile.registeredDate)}</span>
-                    <span>更新: ${formatDate(profile.updatedDate)}</span>
+                    <span><span data-i18n="registered">登録</span>: ${formatDate(profile.registeredDate)}</span>
+                    <span><span data-i18n="updated">更新</span>: ${formatDate(profile.updatedDate)}</span>
                 </div>
             </div>
         </div>
@@ -518,10 +532,7 @@ function createProfileCard(profile) {
 
 // カウント表示の更新
 function updateCount() {
-    const countElement = document.getElementById('profileCount');
-    if (countElement) {
-        countElement.textContent = `${filteredProfiles.length} / ${allProfiles.length} 件`;
-    }
+    I18n.count(filteredProfiles.length, allProfiles.length);
 }
 
 // エラー表示
@@ -532,10 +543,11 @@ function showError(message) {
     if (container) {
         container.innerHTML = `
             <div class="empty-state">
-                <h3>エラー</h3>
-                <p>${escapeHtml(message)}</p>
+                <h3 data-i18n="error">エラー</h3>
+                <p data-i18n="loadError">${escapeHtml(message)}</p>
             </div>
         `;
+        I18n.translate(container);
     }
 }
 
@@ -543,7 +555,7 @@ function showError(message) {
 function escapeHtml(text) {
     const div = document.createElement('div');
     div.textContent = text;
-    return div.innerHTML;
+    return div.innerHTML.replace(/"/g, '&quot;');
 }
 
 // ユーティリティ関数: 日付フォーマット

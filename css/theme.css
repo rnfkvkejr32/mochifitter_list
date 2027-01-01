@@ -64,13 +64,13 @@ header h1 {
     text-shadow: 0 0 20px rgba(53, 234, 192, .2);
 }
 
-header :is(.btn-twitter, .btn-discord, .btn-terms, .btn-lite, .btn-back, #langToggle) {
+header :is(.btn-twitter, .btn-discord, .btn-terms, .btn-lite, .btn-back) {
     color: var(--primary-hover);
     background: var(--control-bg);
     border: 1px solid var(--border-color);
 }
 
-header :is(.btn-twitter, .btn-discord, .btn-terms, .btn-lite, .btn-back, #langToggle):hover {
+header :is(.btn-twitter, .btn-discord, .btn-terms, .btn-lite, .btn-back):hover {
     background: var(--control-hover);
     border-color: var(--border-strong);
 }
@@ -97,4 +97,48 @@ footer {
 
 footer a {
     color: var(--primary-hover);
+}
+
+/* Language menu shared by the list, table, terms and 404 page. */
+.language-picker {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    color: var(--primary-hover);
+}
+.language-picker svg {
+    position: absolute;
+    inset-inline-start: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+.language-picker select {
+    appearance: none;
+    background: var(--control-bg);
+    color: inherit;
+    cursor: pointer;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    padding: 0 27px 0 35px;
+    font: 600 14px/1.3 system-ui, sans-serif;
+    height: 40px;
+    min-width: 126px;
+}
+.language-picker select:hover, .language-picker select:focus-visible {
+    border-color: var(--border-strong);
+    background: var(--control-hover);
+}
+.language-picker option { background: var(--card-bg); color: var(--text-primary); }
+.language-picker::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    top: 15px;
+    right: 13px;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    transform: rotate(45deg);
+    pointer-events: none;
 }

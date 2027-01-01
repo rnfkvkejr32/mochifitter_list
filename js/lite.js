@@ -4,7 +4,7 @@ let currentSort = { column: null, direction: 'asc' };
 
 // DOMContentLoaded
 document.addEventListener('DOMContentLoaded', async () => {
-    await loadProfiles();
+    if (!await loadProfiles()) return;
     setupEventListeners();
     renderTable();
 });
@@ -12,17 +12,24 @@ document.addEventListener('DOMContentLoaded', async () => {
 // プロファイルデータの読み込み
 async function loadProfiles() {
     try {
-        const response = await fetch('data/profiles.json');
+        const response = await fetch('data/profiles.json', { cache: 'no-cache' });
+        if (!response.ok) throw new Error('Profile data unavailable');
         const data = await response.json();
         allProfiles = data.profiles || [];
 
         // 最終更新日時を表示
         if (data.lastUpdated) {
+            delete document.getElementById('updateTime').dataset.i18n;
             document.getElementById('updateTime').textContent = data.lastUpdated;
         }
+        return true;
     } catch (error) {
         console.error('データの読み込みに失敗しました:', error);
+        document.getElementById('updateTime').dataset.i18n = 'loadError';
         document.getElementById('updateTime').textContent = '読み込み失敗';
+        document.getElementById('tableBody').innerHTML = '<tr><td colspan="17" data-i18n="loadError">読み込み失敗</td></tr>';
+        I18n.translate(document);
+        return false;
     }
 }
 
@@ -169,18 +176,18 @@ function renderTable() {
                 }
             </td>
             <td>
-                <span class="badge ${profile.official ? 'badge-official' : 'badge-unofficial'}">
+                <span data-i18n="${profile.official ? 'official' : 'unofficial'}" class="badge ${profile.official ? 'badge-official' : 'badge-unofficial'}">
                     ${profile.official ? '公式' : '非公式'}
                 </span>
             </td>
-            <td>${escapeHtml(profile.downloadMethod)}</td>
+            <td${I18n.labelAttribute(profile.downloadMethod)}>${escapeHtml(profile.downloadMethod)}</td>
             <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                 ${profile.downloadLocation ?
                     `<a href="${escapeHtml(profile.downloadLocation)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(profile.downloadLocation)}">${escapeHtml(profile.downloadLocation)}</a>` :
                     '-'
                 }
             </td>
-            <td>${escapeHtml(profile.pricing)}</td>
+            <td${I18n.labelAttribute(profile.pricing)}>${escapeHtml(profile.pricing)}</td>
             <td>${profile.price && profile.price !== '-' ? `¥${escapeHtml(profile.price)}` : escapeHtml(profile.price)}</td>
             <td>
                 <span class="badge ${profile.forwardSupport ? 'badge-yes' : 'badge-no'}">
@@ -197,7 +204,11 @@ function renderTable() {
     `).join('');
 
     // 件数表示の更新
-    document.getElementById('profileCount').textContent = `${filtered.length}/${allProfiles.length}`;
+    if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="17" data-i18n="empty">該当するプロファイルが見つかりませんでした</td></tr>';
+    }
+    I18n.translate(tbody);
+    I18n.count(filtered.length, allProfiles.length);
 }
 
 // HTMLエスケープ
@@ -205,5 +216,5 @@ function escapeHtml(text) {
     if (text === null || text === undefined) return '';
     const div = document.createElement('div');
     div.textContent = text;
-    return div.innerHTML;
+    return div.innerHTML.replace(/"/g, '&quot;');
 }

@@ -29,23 +29,9 @@ header {
     gap: 20px;
 }
 
-#langToggle {
-    padding: 4px 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: 600;
-    height: 36px;
-    min-width: 72px;
-    white-space: nowrap;
-    transition: background-color .2s, border-color .2s, transform .15s;
-}
-
-#langToggle:active {
-    transform: translateY(1px);
-}
-
 .header-main {
+    min-width: 0;
+    overflow-wrap: anywhere;
     flex: 1;
 }
 
@@ -62,6 +48,7 @@ header .subtitle {
 
 .header-right {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
 }
@@ -283,6 +270,8 @@ h2 {
 
 /* プロファイル一覧セクション */
 .profiles-header {
+    flex-wrap: wrap;
+    gap: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -485,6 +474,7 @@ h2 {
 
 .info-row {
     display: flex;
+    gap: 8px;
     justify-content: space-between;
     padding: 8px 0;
     border-bottom: 1px solid var(--border-color);
@@ -496,6 +486,7 @@ h2 {
 }
 
 .info-label {
+    flex-shrink: 0;
     color: var(--text-secondary);
     font-weight: 500;
 }
@@ -601,6 +592,8 @@ h2 {
 }
 
 .profile-dates {
+    flex-wrap: wrap;
+    gap: 4px;
     display: flex;
     justify-content: space-between;
     margin-top: 10px;
@@ -718,7 +711,7 @@ footer a:hover {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
     .header-content {
         flex-direction: column;
         align-items: stretch;
@@ -742,8 +735,11 @@ footer a:hover {
         font-size: 1rem;
     }
 
+}
+
+@media (max-width: 768px) {
     .info-request-wrapper {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .profiles-grid {
@@ -781,7 +777,7 @@ footer a:hover {
     }
 
     .profiles-tools {
-        max-width: 100%;
+        width: 100%;
     }
 }
 
@@ -878,8 +874,20 @@ footer a:hover {
 }
 
 /* 좁은 화면에서는 헤더가 터질 수 있으니 숨김 */
-@media (max-width: 900px) {
+@media (max-width: 1150px) {
     .visitor-counter-header {
         display: none;
     }
+}
+
+.info-section { overflow-wrap: anywhere; }
+.info-section strong { color: var(--text-primary); }
+@media (max-width: 480px) {
+    .header-right .btn-lite { flex: 1; text-align: center; }
+    .header-right { gap: 8px; }
+    .last-updated { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+    .last-updated small { margin-bottom: 0; }
+    .last-updated time { font-size: .8rem; }
+    .header-main h1 { font-size: 1.45rem; }
+    .profile-dates { flex-direction: column; }
 }
