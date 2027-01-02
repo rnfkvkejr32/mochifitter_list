@@ -2,24 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- メインページ -->
   <url>
-    <loc>https://mochifitter.eringi.me/</loc>
-    <lastmod>2026-11-01</lastmod>
+    <loc>https://mochi.vr-chat.kr/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
 
   <!-- 軽量版ページ -->
   <url>
-    <loc>https://mochifitter.eringi.me/lite.html</loc>
-    <lastmod>2026-11-01</lastmod>
+    <loc>https://mochi.vr-chat.kr/lite.html</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- 利用規約ページ -->
   <url>
-    <loc>https://mochifitter.eringi.me/terms.html</loc>
-    <lastmod>2026-11-01</lastmod>
+    <loc>https://mochi.vr-chat.kr/terms.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://mochi.vr-chat.kr/privacy.html</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
