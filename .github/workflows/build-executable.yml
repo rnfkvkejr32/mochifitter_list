@@ -33,6 +33,10 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v1
         with:
-          files: dist/MochiFitterProfileEditor.exe
+          files: |
+            dist/MochiFitterProfileEditor.exe
+            LICENSE
+            LICENSE-MIT
+            LICENSE-SCOPE.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

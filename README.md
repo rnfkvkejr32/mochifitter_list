@@ -179,4 +179,4 @@ flowchart TD
 
 ## 라이선스
 
-MIT License
+이 버전의 소스 코드 중 Gameguard가 권리를 가진 자체 개발 부분에는 [MIT + No Capture License (MITNC-1.1)](LICENSE) 조건을 적용합니다. 제2조에서 제한 대상과 예외를 정합니다. [えりんぎ의 원본](https://github.com/eringiriri/mochifitter_list)과 기존 MIT 배포분에는 [MIT 조건](LICENSE-MIT)이 유지됩니다. 프로필 목록과 외부 상품은 별도입니다. [적용 범위](LICENSE-SCOPE.md)
